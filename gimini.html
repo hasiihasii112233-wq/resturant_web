@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Heaven Pro Max Ultimate | Last Stage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- SUPREME CONFIGURATION --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #ff3838;
+            --secondary: #ffb300;
+            --dark-bg: #0d0d11;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --neon-glow: rgba(255, 56, 56, 0.6);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d0d11;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(13, 13, 17, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav a {
+            color: #bbb;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .cart-icon {
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px var(--neon-glow);
+        }
+
+        /* 1. TOP SLIDER */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            width: 100%;
+        }
+
+        .top-slider {
+            height: 85vh;
+            margin-top: 80px;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .slide-content {
+            max-width: 700px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease 0.2s;
+        }
+
+        .slide.active .slide-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-content h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), #ff5252);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px var(--primary);
+        }
+
+        .slide-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prev {
+            left: 30px;
+        }
+
+        .next {
+            right: 30px;
+        }
+
+        /* 5 FLAVORS MENU WITH CLICKABLE IMAGES */
+        .menu-section {
+            padding: 100px 8%;
+            background: #111116;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            font-weight: 800;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            text-align: center;
+            overflow: hidden;
+            padding-bottom: 25px;
+            transition: 0.4s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card-img-container::after {
+            content: '🔍 Click to Zoom';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .card-img-container:hover::after {
+            opacity: 1;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-details {
+            padding: 20px;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 15px 0;
+        }
+
+        /* DYNAMIC IMAGE DETAILS MODAL (POPUP) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #15151e;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.7);
+            transition: 0.4s;
+        }
+
+        .modal.open .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* EXTRA PIZZA DETAILS SECTION */
+        .pizza-details-info {
+            padding: 80px 8%;
+            background: var(--dark-bg);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .info-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-text p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .info-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-box h3 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        /* BOTTOM SLIDER (REVIEWS & DEALS) */
+        .bottom-slider-section {
+            background-color: #111116;
+            padding: 80px 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bottom-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .slide-bottom {
+            min-width: 100%;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: 0.6s;
+        }
+
+        .slide-bottom.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-bottom h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        /* CART SIDEBAR */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            height: 100vh;
+            background: #121216;
+            z-index: 2000;
+            padding: 40px 30px;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+        }
+
+        .cart-items-list {
+            flex: 1;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .cart-total {
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+            transform: translateY(150%);
+            transition: 0.4s;
+            z-index: 4000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        footer {
+            background-color: #08080a;
+            text-align: center;
+            padding: 25px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="toast" id="cartToast">✅ Added to Basket Successfully!</div>
+
+    <div class="modal" id="imageModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <h3 id="modalTitle" style="font-size: 2rem; margin-bottom: 15px; color: var(--secondary);"></h3>
+            <p id="modalDesc" style="color: #ccc; line-height: 1.6;"></p>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">🍕 Pizza<span>Heaven</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#details">Our Story</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">🛒 Basket (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <section class="slider-container top-slider" id="home">
+        <div class="slider-wrapper" id="topSlider">
+            <div class="slide active"
+                style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1600') center/cover;">
+                <div class="slide-content">
+                    <h2>Artisan Chicken Tikka</h2>
+                    <p>Smoky charcoal grilled chicken flavors blended perfectly with local premium spices.</p>
+                    <a href="#menu" class="btn">Explore Menu</a>
+                </div>
+            </div>
+            <div class="slide"
+                style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=1600') center/cover;">
+                <div class="slide-content">
+                    <h2>Cheesy Margherita King</h2>
+                    <p>Double stringy pure mozzarella layer over slow cooked organic tomato basil paste.</p>
+                    <a href="#menu" class="btn">Explore Menu</a>
+                </div>
+            </div>
+        </div>
+        <button class="slide-btn prev" onclick="moveTopSlider(-1)">&#10094;</button>
+        <button class="slide-btn next" onclick="moveTopSlider(1)">&#10095;</button>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">The <span>5 Masterpiece</span> Flavors</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="card-img-container"
+                    onclick="openModal('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600', 'Chicken Tikka', 'Our Chicken Tikka Pizza is a fusion masterpiece. Features slow-marinated spicy tikka meat cubes, freshly chopped farm onions, and a thick, dynamic layer of 100% pure dairy mozzarella on a hand-stretched crust.')">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600">
+                </div>
+                <div class="card-details">
+                    <h3>Chicken Tikka</h3>
+                    <div class="price-tag">Rs. 1,200</div>
+                    <button class="btn" onclick="addToCart('Chicken Tikka', 1200)">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="card-img-container"
+                    onclick="openModal('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600', 'Margherita Classic', 'A tribute to historical Italian pizza layouts. It utilizes raw unadulterated cold pressed marinara tomato juice, fresh torn green basil leaves, and high moisture melted cheese pads.')">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600">
+                </div>
+                <div class="card-details">
+                    <h3>Margherita Classic</h3>
+                    <div class="price-tag">Rs. 990</div>
+                    <button class="btn" onclick="addToCart('Margherita Classic', 990)">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="card-img-container"
+                    onclick="openModal('https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600', 'Chicken Fajita', 'Perfect balance of mild heat and savory tang. Loaded with bell peppers, sweet red onions, Mexican fajita spice-rubbed chicken breast strips, and house garlic sauce drizzle.')">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600">
+                </div>
+                <div class="card-details">
+                    <h3>Chicken Fajita</h3>
+                    <div class="price-tag">Rs. 1,250</div>
+                    <button class="btn" onclick="addToCart('Chicken Fajita', 1250)">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="card-img-container"
+                    onclick="openModal('https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=600', 'Pepperoni Feast', 'An absolute giant of savory satisfaction. Packed edge-to-edge with premium cure beef pepperoni coins that crisp up beautifully into tiny oily cups during high heat stone baking.')">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=600">
+                </div>
+                <div class="card-details">
+                    <h3>Pepperoni Feast</h3>
+                    <div class="price-tag">Rs. 1,400</div>
+                    <button class="btn" onclick="addToCart('Pepperoni Feast', 1400)">+ Add to Cart</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="card-img-container"
+                    onclick="openModal('https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=600', 'Veggie Supreme', 'Garden fresh and completely guilt-free. Sliced earthy button mushrooms, rich dark Greek black olives, sweet golden corn grains, and crisp diced green capsicums.')">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=600">
+                </div>
+                <div class="card-details">
+                    <h3>Veggie Supreme</h3>
+                    <div class="price-tag">Rs. 1,050</div>
+                    <button class="btn" onclick="addToCart('Veggie Supreme', 1050)">+ Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pizza-details-info" id="details">
+        <div class="info-text">
+            <h2>The Secret Behind Our <span>Perfect Crust</span></h2>
+            <p>Our pizza dough is not just baked; it's engineered over a precise 24-hour slow hydration and fermentation
+                cycle. This develops a light, airy internal structure (cornicione) with a crisp outer shell that melts
+                in your mouth.</p>
+            <p>We source 100% pure single-origin mozzarella cheese and combine it with locally harvested fresh produce
+                daily to guarantee absolute peak flavor density in every bite.</p>
+            <div class="info-stats">
+                <div class="stat-box">
+                    <h3>24h</h3>
+                    <p>Slow Rise Dough</p>
+                </div>
+                <div class="stat-box">
+                    <h3>450°</h3>
+                    <p>Stone Oven Heat</p>
+                </div>
+                <div class="stat-box">
+                    <h3>100%</h3>
+                    <p>Organic Sauce</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bottom-slider-section" id="reviews">
+        <h2 class="section-title">Reviews & <span>Active Promos</span></h2>
+        <div class="slider-container bottom-slider">
+            <div class="slider-wrapper" id="bottomSlider">
+                <div class="slide-bottom active">
+                    <h3>"Unmatched Quality"</h3>
+                    <p>The crust has an incredible crunch, and the tikka spices are perfectly adjusted. Definitely my
+                        favorite spot now.</p>
+                    <h4>- Food Critic Zain</h4>
+                </div>
+                <div class="slide-bottom">
+                    <h3>Weekend Mega Deal Active!</h3>
+                    <p>Buy any 2 Large Pizzas from our premium lineup and receive a complimentary 1.5 Liter chilled
+                        drink box.</p>
+                    <h4>- Special Promotion</h4>
+                </div>
+            </div>
+            <button class="slide-btn prev" onclick="moveBottomSlider(-1)">&#10094;</button>
+            <button class="slide-btn next" onclick="moveBottomSlider(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header"><span>Your Basket Items</span><span style="cursor:pointer;"
+                onclick="toggleCart()">&times;</span></div>
+        <div class="cart-items-list" id="cartItemsList">
+            <p style="color:#666; text-align:center;">Your cart is empty.</p>
+        </div>
+        <div class="cart-total"><span>Total:</span><span id="cartTotalPrice">Rs. 0</span></div>
+        <button class="btn" style="width:100%;" onclick="alert('Order Dispatched Successfully!')">Proceed to
+            Checkout</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Pizza Heaven Ultimate Enterprise System.</p>
+    </footer>
+
+    <script>
+        // TOP SLIDER
+        let currentTopSlide = 0;
+        const topSlides = document.querySelectorAll('#topSlider .slide');
+        const topSliderWrapper = document.getElementById('topSlider');
+        function moveTopSlider(dir) {
+            topSlides[currentTopSlide].classList.remove('active');
+            currentTopSlide += dir;
+            if (currentTopSlide >= topSlides.length) currentTopSlide = 0;
+            if (currentTopSlide < 0) currentTopSlide = topSlides.length - 1;
+            topSlides[currentTopSlide].classList.add('active');
+            topSliderWrapper.style.transform = `translateX(-${currentTopSlide * 100}%)`;
+        }
+
+        // BOTTOM SLIDER
+        let currentBottomSlide = 0;
+        const bottomSlides = document.querySelectorAll('#bottomSlider .slide-bottom');
+        const bottomSliderWrapper = document.getElementById('bottomSlider');
+        function moveBottomSlider(dir) {
+            bottomSlides[currentBottomSlide].classList.remove('active');
+            currentBottomSlide += dir;
+            if (currentBottomSlide >= bottomSlides.length) currentBottomSlide = 0;
+            if (currentBottomSlide < 0) currentBottomSlide = bottomSlides.length - 1;
+            bottomSlides[currentBottomSlide].classList.add('active');
+            bottomSliderWrapper.style.transform = `translateX(-${currentBottomSlide * 100}%)`;
+        }
+        setInterval(() => { moveTopSlider(1); moveBottomSlider(1); }, 6000);
+
+        // IMAGE MODAL SYSTEM (CLICK TO ZOOM)
+        function openModal(imgSrc, title, desc) {
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('imageModal').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('open');
+        }
+
+        // CART LOGIC
+        let cart = [];
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); }
+        function addToCart(name, price) {
+            const item = cart.find(i => i.name === name);
+            if (item) item.quantity += 1; else cart.push({ name, price, quantity: 1 });
+            updateCartUI();
+
+            // Show Notification Toast
+            const toast = document.getElementById('cartToast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+        function updateCartUI() {
+            const list = document.getElementById('cartItemsList');
+            const total = document.getElementById('cartTotalPrice');
+            document.getElementById('cart-count').innerText = cart.reduce((acc, i) => acc + i.quantity, 0);
+            if (cart.length === 0) { list.innerHTML = '<p style="color:#666; text-align:center;">Your cart is empty.</p>'; total.innerText = "Rs. 0"; return; }
+            list.innerHTML = "";
+            let t = 0;
+            cart.forEach(i => { t += (i.price * i.quantity); list.innerHTML += `<div class="cart-item"><div><strong>${i.name}</strong><br><span style="color:#aaa;">Rs. ${i.price} x ${i.quantity}</span></div><span style="font-weight:bold; color:var(--secondary);">Rs. ${i.price * i.quantity}</span></div>`; });
+            total.innerText = "Rs. " + t.toLocaleString();
+        }
+    </script>
+</body>
+
+</html>
